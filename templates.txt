@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Diabetes Prediction</title>
+    <style>
+        body{
+            font-family: Arial;
+            background:#f4f4f4;
+            text-align:center;
+            padding-top:40px;
+        }
+
+        form{
+            background:white;
+            width:300px;
+            margin:auto;
+            padding:20px;
+            border-radius:10px;
+        }
+
+        input{
+            width:90%;
+            padding:10px;
+            margin:8px;
+        }
+
+        button{
+            padding:10px 20px;
+            background:blue;
+            color:white;
+            border:none;
+            border-radius:5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Diabetes Prediction System</h1>
+
+    <form action="/predict" method="post">
+
+        <input type="text" name="Pregnancies" placeholder="Pregnancies" required>
+
+        <input type="text" name="Glucose" placeholder="Glucose" required>
+
+        <input type="text" name="BloodPressure" placeholder="Blood Pressure" required>
+
+        <input type="text" name="SkinThickness" placeholder="Skin Thickness" required>
+
+        <input type="text" name="Insulin" placeholder="Insulin" required>
+
+        <input type="text" name="BMI" placeholder="BMI" required>
+
+        <input type="text" name="DiabetesPedigreeFunction" placeholder="Diabetes Pedigree Function" required>
+
+        <input type="text" name="Age" placeholder="Age" required>
+
+        <button type="submit">Predict</button>
+
+    </form>
+
+    <h2>{{ prediction_text }}</h2>
+
+</body>
+</html>

@@ -1,0 +1,3 @@
+
+
+Serialized trained machine learning model used for diabetes prediction in the Flask application.

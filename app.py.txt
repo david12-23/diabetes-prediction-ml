@@ -1,0 +1,55 @@
+```python
+from flask import Flask, render_template, request
+import numpy as np
+import pickle
+
+# Load the trained machine learning model
+model = pickle.load(open('model.pkl', 'rb'))
+
+# Initialize Flask application
+app = Flask(__name__)
+
+# Home page route
+@app.route('/')
+def home():
+    return render_template('index.html')
+
+
+# Prediction route
+@app.route('/predict', methods=['POST'])
+def predict():
+    try:
+        # Get values from HTML form
+        pregnancies = float(request.form['pregnancies'])
+        glucose = float(request.form['glucose'])
+        blood_pressure = float(request.form['blood_pressure'])
+        skin_thickness = float(request.form['skin_thickness'])
+        insulin = float(request.form['insulin'])
+        bmi = float(request.form['bmi'])
+        diabetes_pedigree = float(request.form['diabetes_pedigree'])
+        age = float(request.form['age'])
+
+        # Store inputs in array format
+        input_features = np.array([[pregnancies, glucose, blood_pressure,
+                                    skin_thickness, insulin, bmi,
+                                    diabetes_pedigree, age]])
+
+        # Make prediction
+        prediction = model.predict(input_features)
+
+        # Output result
+        if prediction[0] == 1:
+            result = "Person is Diabetic"
+        else:
+            result = "Person is Not Diabetic"
+
+        return render_template('index.html', prediction_text=result)
+
+    except Exception as e:
+        return render_template('index.html', prediction_text=f"Error: {str(e)}")
+
+
+# Run Flask app
+if __name__ == "__main__":
+    app.run(debug=True)
+```
